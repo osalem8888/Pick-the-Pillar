@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choosing Your Data Pillars – Bringing Data Together</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --card-bg: #ffffff;
+      --border-subtle: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #ecfdf3;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 1.5rem;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin: 0 0 0.35rem;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .intro-box {
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: #f9fafb;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.92rem;
+    }
+
+    .intro-box ul {
+      margin: 0.4rem 0 0.2rem;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .intro-emoji {
+      font-size: 1.3rem;
+      margin-right: 0.35rem;
+    }
+
+    .pillars-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .pillar-chip {
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .pillar-chip-header {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-weight: 600;
+    }
+
+    .pillar-chip-emoji {
+      font-size: 1rem;
+    }
+
+    .pillar-chip-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    button {
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .progress {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .progress-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      border: 1px solid var(--border-subtle);
+      background: #f9fafb;
+    }
+
+    .badge-emoji {
+      font-size: 1rem;
+    }
+
+    .scenario-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .scenario-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pillars-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .panel {
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: #f9fafb;
+      padding: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .panel-title .emoji {
+      font-size: 1.1rem;
+    }
+
+    .panel-subtext {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .scenario-text {
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .pillars-select {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .pillar-card {
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      padding: 0.5rem 0.6rem;
+      display: flex;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+
+    .pillar-card:hover {
+      border-color: #c7d2fe;
+      background: #eef2ff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .pillar-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.15);
+    }
+
+    .pillar-icon {
+      font-size: 1.3rem;
+      padding-top: 0.05rem;
+    }
+
+    .pillar-content {
+      flex: 1;
+    }
+
+    .pillar-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pillar-tag {
+      position: absolute;
+      top: 0.3rem;
+      right: 0.5rem;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #4b5563;
+    }
+
+    .pillar-card.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .pillar-card.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .pillar-card.missed {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .pillar-tag.correct-label {
+      border-color: #bbf7d0;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pillar-tag.incorrect-label {
+      border-color: #fecaca;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .pillar-tag.missed-label {
+      border-color: #fed7aa;
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .feedback-box {
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #f9fafb;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .feedback-title {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .feedback-title .emoji {
+      font-size: 1rem;
+    }
+
+    .feedback-text {
+      font-size: 0.86rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .feedback-pillars {
+      font-size: 0.82rem;
+      color: #1d4ed8;
+      border-left: 3px solid #bfdbfe;
+      padding-left: 0.45rem;
+      margin-top: 0.2rem;
+    }
+
+    .score-chip {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .summary-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-score {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .summary-list {
+      font-size: 0.9rem;
+      margin: 0.4rem 0 0.2rem;
+      padding-left: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Intro Screen -->
+    <section id="intro-screen">
+      <h1>Choosing Your Data Pillars</h1>
+      <p class="subtitle">
+        Practice selecting the right mix of <strong>Peace Impact Framework</strong> pillars to assess impact in different scenarios.
+      </p>
+
+      <div class="intro-box">
+        <div><span class="intro-emoji">📊</span><strong>Premise:</strong></div>
+        <p>
+          You’ve just completed Module 4 on <strong>Bringing Data Together</strong>. Now you’re helping your team design
+          how to measure impact in a range of real-world projects.
+        </p>
+        <div><span class="intro-emoji">🎯</span><strong>Your task:</strong></div>
+        <ul>
+          <li>Read each scenario carefully.</li>
+          <li>Select <strong>one or more</strong> data pillars that you would prioritize for assessing impact.</li>
+          <li>Click <strong>Submit</strong> to see how your “data portfolio” compares to one suggested approach.</li>
+        </ul>
+        <p style="margin-top:0.45rem;font-size:0.86rem;color:var(--text-muted);">
+          Some scenarios are best served by a single pillar. Others call for a combination (e.g., global comparability
+          <em>and</em> unintended outcomes). Think about depth, comparability, and expert synthesis.
+        </p>
+
+        <div style="margin-top:0.7rem;font-size:0.86rem;">
+          <strong>Three PIF data pillars:</strong>
+          <div class="pillars-row">
+            <div class="pillar-chip">
+              <div class="pillar-chip-header">
+                <span class="pillar-chip-emoji">🧩</span>
+                <span>Pillar 1 – Lived Experiences</span>
+              </div>
+              <div class="pillar-chip-text">
+                Hyper-local meanings, everyday signals, community-defined change.
+              </div>
+            </div>
+            <div class="pillar-chip">
+              <div class="pillar-chip-header">
+                <span class="pillar-chip-emoji">📏</span>
+                <span>Pillar 2 – Aligned Measures</span>
+              </div>
+              <div class="pillar-chip-text">
+                Shared indicators, cross-country comparability, trends over time.
+              </div>
+            </div>
+            <div class="pillar-chip">
+              <div class="pillar-chip-header">
+                <span class="pillar-chip-emoji">🧠</span>
+                <span>Pillar 3 – Expert Observations</span>
+              </div>
+              <div class="pillar-chip-text">
+                Structured assessments from practitioners, analysts, and local leaders.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="center">
+        <button class="primary" id="start-btn">Start the game</button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="hidden">
+      <div class="top-row">
+        <div class="badge">
+          <span class="badge-emoji">📚</span>
+          <span id="scenario-label">Scenario 1 of 8</span>
+        </div>
+        <div class="progress">
+          <div class="progress-label">Progress</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="badge">
+          <span class="badge-emoji">⭐</span>
+          <span class="score-chip" id="score-chip">Perfect portfolios: 0 / 0</span>
+        </div>
+      </div>
+
+      <div class="scenario-wrapper">
+        <div class="panel">
+          <div class="panel-title">
+            <span class="emoji">📝</span>
+            <span>Scenario</span>
+          </div>
+          <div class="panel-subtext" id="scenario-title"></div>
+          <div class="scenario-text" id="scenario-text"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span class="emoji">🎛️</span>
+            <span>Select your data pillars</span>
+          </div>
+          <div class="panel-subtext">
+            Choose <strong>all</strong> pillars you would prioritize to assess impact in this scenario. Some have one best fit,
+            others need a combination.
+          </div>
+          <div class="pillars-select" id="pillars-select">
+            <!-- Pillar cards injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="feedback-box" id="feedback-box" style="display:none;">
+          <div class="feedback-title" id="feedback-title">
+            <span class="emoji">💡</span>
+            <span>Feedback</span>
+          </div>
+          <div class="feedback-text" id="feedback-text"></div>
+          <div class="feedback-pillars" id="feedback-pillars"></div>
+        </div>
+
+        <div style="display:flex;gap:0.5rem;">
+          <button class="secondary" id="restart-btn">Restart</button>
+          <button class="primary" id="submit-btn" disabled>Submit answer</button>
+          <button class="primary hidden" id="next-btn">Next scenario</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Screen -->
+    <section id="summary-screen" class="hidden">
+      <h2 class="summary-title">Bringing Data Together – Summary</h2>
+      <p class="summary-score" id="summary-score"></p>
+      <p style="font-size:0.9rem;">
+        In practice, strong impact assessment often uses a <strong>portfolio of data</strong>:
+      </p>
+      <ul class="summary-list">
+        <li><strong>Pillar 1 – Lived Experiences:</strong> deep, contextual stories and everyday signals of change.</li>
+        <li><strong>Pillar 2 – Aligned Measures:</strong> shared indicators that allow comparison across time, places, and projects.</li>
+        <li><strong>Pillar 3 – Expert Observations:</strong> structured judgment and synthesis from practitioners and analysts.</li>
+      </ul>
+      <p style="font-size:0.9rem;margin-top:0.5rem;">
+        Use these scenarios to spark discussion with colleagues: How would your team combine pillars in your own projects?
+      </p>
+      <button class="primary" id="play-again-btn">Play again</button>
+    </section>
+  </div>
+
+  <script>
+    const pillars = [
+      {
+        id: "p1",
+        name: "Pillar 1 – Lived Experiences",
+        icon: "🧩",
+        short:
+          "Hyper-local meanings, everyday signals, and community-defined evidence of change."
+      },
+      {
+        id: "p2",
+        name: "Pillar 2 – Aligned Measures",
+        icon: "📏",
+        short:
+          "Shared indicators for comparability across time, places, and portfolios."
+      },
+      {
+        id: "p3",
+        name: "Pillar 3 – Expert Observations",
+        icon: "🧠",
+        short:
+          "Structured assessments and synthesis from practitioners, analysts, and local leaders."
+      }
+    ];
+
+    // Scenarios: each with title, text, and recommended pillars
+    const scenarios = [
+      {
+        id: "s1",
+        title: "Hyper-local, new context for your organization",
+        text:
+          "Your organization is starting a new project in a remote region that has very particular conflict dynamics, " +
+          "a local language your team doesn’t speak yet, and social norms that differ sharply from other areas. " +
+          "You need to understand what ‘safety’ and ‘dignity’ mean to people here, and what everyday signs of peace " +
+          "or tension they notice, before designing activities.",
+        recommended: ["p1"],
+        explanation:
+          "Here, depth, nuance, and community ownership are more important than comparability across sites. " +
+          "You need to co-define what peace, safety, and dignity mean. Pillar 1 – Lived Experiences – is the primary " +
+          "approach to surface local indicators and everyday signals of change."
+      },
+      {
+        id: "s2",
+        title: "Comparing women’s trust in justice systems across countries",
+        text:
+          "The UN requests data on women’s trust in judicial systems in Kenya, Colombia, Myanmar, and France. " +
+          "They want to compare levels and trends over the past three years using the same indicators across countries. " +
+          "The data will feed into a global report and inform high-level policy discussions.",
+        recommended: ["p2"],
+        explanation:
+          "The primary goal is comparability across countries and over time using a shared indicator. " +
+          "Pillar 2 – Aligned Measures – is the best fit because it relies on standardized questions " +
+          "that can be compared across contexts while preserving the same core construct."
+      },
+      {
+        id: "s3",
+        title: "Rapid risk assessment for early warning",
+        text:
+          "A national early warning team must provide a quarterly assessment of conflict risk across 50 districts. " +
+          "They draw on district focal points, senior practitioners, and analysts to rate trends in violence, " +
+          "hate speech, and institutional responses. The goal is to inform quick preventive action at national level.",
+        recommended: ["p3"],
+        explanation:
+          "This scenario relies on structured judgment from knowledgeable observers who can interpret complex trends quickly. " +
+          "Pillar 3 – Expert Observations – is most appropriate here, using agreed criteria and scoring to support early warning."
+      },
+      {
+        id: "s4",
+        title: "Youth peace clubs across multiple countries",
+        text:
+          "A donor funds youth peace clubs in six countries and wants to know whether participants’ sense of agency " +
+          "has increased and willingness to use violence has decreased. They also want to understand how those changes " +
+          "show up in young people’s everyday lives in each context.",
+        recommended: ["p1", "p2"],
+        explanation:
+          "The donor needs cross-country comparability on key outcomes (e.g., agency, willingness to use violence), " +
+          "which calls for Pillar 2 – Aligned Measures. At the same time, they want rich examples of how change appears " +
+          "in daily life, which is best captured through Pillar 1 – Lived Experiences. A combination of Pillars 1 and 2 " +
+          "provides both comparability and depth."
+      },
+      {
+        id: "s5",
+        title: "Donor request: aligned indicator and unintended outcomes",
+        text:
+          "A donor asks your organization to report on a specific PIF aligned indicator – for example, women’s trust " +
+          "in local authorities – across five project countries. At the same time, they are very interested in " +
+          "unintended positive and negative outcomes that may not be captured in that indicator, using an outcome harvesting approach with staff and partners.",
+        recommended: ["p2", "p3"],
+        explanation:
+          "The aligned indicator for women’s trust across five countries is squarely in Pillar 2 – Aligned Measures. " +
+          "Outcome harvesting that relies on practitioners and partners to identify and interpret unintended changes sits " +
+          "in Pillar 3 – Expert Observations. Together, Pillars 2 and 3 provide both comparable numbers and expert-driven insight " +
+          "into unexpected outcomes."
+      },
+      {
+        id: "s6",
+        title: "Deep dive in a fragile hotspot",
+        text:
+          "One district has become a hotspot for tensions between communities. Survey data shows low trust, but you need " +
+          "to understand why and what might trigger escalation. You plan a focused learning exercise in that district, " +
+          "bringing together community members, local leaders, and experienced facilitators to explore everyday signals, " +
+          "drivers of tension, and opportunities for de-escalation.",
+        recommended: ["p1", "p3"],
+        explanation:
+          "You need both community voices and structured interpretation from experienced actors. Pillar 1 – Lived Experiences – " +
+          "helps reveal local meanings, stories, and everyday signals. Pillar 3 – Expert Observations – helps synthesize these " +
+          "insights with practitioners’ and leaders’ analysis into practical recommendations."
+      },
+      {
+        id: "s7",
+        title: "Five-year portfolio review across regions",
+        text:
+          "After five years of programming across multiple regions, your organization is conducting a global review. " +
+          "Leadership wants to know: Are we making a difference? Where and how? You need to show trends in key outcomes " +
+          "across projects, capture people’s lived experiences of change, and bring in expert judgment about what worked " +
+          "and what should be adapted going forward.",
+        recommended: ["p1", "p2", "p3"],
+        explanation:
+          "A portfolio review at this scale benefits from all three pillars: Pillar 2 – Aligned Measures – to show comparable " +
+          "trends across projects and countries; Pillar 1 – Lived Experiences – to illustrate what change feels like for communities; " +
+          "and Pillar 3 – Expert Observations – to interpret patterns, identify lessons, and make strategic recommendations."
+      },
+      {
+        id: "s8",
+        title: "National campaign on spending priorities",
+        text:
+          "A global advocacy network is running a campaign arguing that governments should invest more in peace " +
+          "and less in war. They want to show trends in conflict-related deaths and military expenditure as a share of GDP " +
+          "over time for a set of countries, using widely recognized international data.",
+        recommended: ["p2"],
+        explanation:
+          "This campaign relies on standardized, internationally recognized statistics (e.g., conflict deaths, military spending) " +
+          "to make cross-country and over-time comparisons. Pillar 2 – Aligned Measures – is the most appropriate pillar here."
+      }
+    ];
+
+    const introScreen = document.getElementById("intro-screen");
+    const gameScreen = document.getElementById("game-screen");
+    const summaryScreen = document.getElementById("summary-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const restartBtn = document.getElementById("restart-btn");
+    const playAgainBtn = document.getElementById("play-again-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    const scenarioLabelEl = document.getElementById("scenario-label");
+    const progressFillEl = document.getElementById("progress-fill");
+    const scoreChipEl = document.getElementById("score-chip");
+
+    const scenarioTitleEl = document.getElementById("scenario-title");
+    const scenarioTextEl = document.getElementById("scenario-text");
+    const pillarsSelectEl = document.getElementById("pillars-select");
+
+    const feedbackBoxEl = document.getElementById("feedback-box");
+    const feedbackTitleEl = document.getElementById("feedback-title");
+    const feedbackTextEl = document.getElementById("feedback-text");
+    const feedbackPillarsEl = document.getElementById("feedback-pillars");
+    const summaryScoreEl = document.getElementById("summary-score");
+
+    let currentIndex = 0;
+    let selectedPillars = new Set();
+    let perfectScore = 0;
+    let answeredCount = 0;
+    let hasSubmittedCurrent = false;
+
+    function initializeGame() {
+      currentIndex = 0;
+      selectedPillars = new Set();
+      perfectScore = 0;
+      answeredCount = 0;
+      hasSubmittedCurrent = false;
+
+      introScreen.classList.add("hidden");
+      summaryScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+
+      loadScenario();
+      updateScoreChip();
+    }
+
+    function loadScenario() {
+      const scenario = scenarios[currentIndex];
+      hasSubmittedCurrent = false;
+      selectedPillars = new Set();
+      submitBtn.disabled = true;
+      nextBtn.classList.add("hidden");
+      feedbackBoxEl.style.display = "none";
+
+      scenarioLabelEl.textContent = `Scenario ${currentIndex + 1} of ${scenarios.length}`;
+      const progressPercent = (currentIndex / scenarios.length) * 100;
+      progressFillEl.style.width = `${progressPercent}%`;
+
+      scenarioTitleEl.textContent = scenario.title;
+      scenarioTextEl.textContent = scenario.text;
+
+      pillarsSelectEl.innerHTML = "";
+      pillars.forEach((pillar) => {
+        const card = document.createElement("div");
+        card.className = "pillar-card";
+        card.dataset.pillarId = pillar.id;
+
+        const icon = document.createElement("div");
+        icon.className = "pillar-icon";
+        icon.textContent = pillar.icon;
+
+        const content = document.createElement("div");
+        content.className = "pillar-content";
+
+        const name = document.createElement("div");
+        name.className = "pillar-name";
+        name.textContent = pillar.name;
+
+        const desc = document.createElement("div");
+        desc.className = "pillar-desc";
+        desc.textContent = pillar.short;
+
+        content.appendChild(name);
+        content.appendChild(desc);
+
+        card.appendChild(icon);
+        card.appendChild(content);
+
+        card.addEventListener("click", () => togglePillar(pillar.id));
+
+        pillarsSelectEl.appendChild(card);
+      });
+    }
+
+    function togglePillar(pillarId) {
+      if (hasSubmittedCurrent) return;
+
+      if (selectedPillars.has(pillarId)) {
+        selectedPillars.delete(pillarId);
+      } else {
+        selectedPillars.add(pillarId);
+      }
+
+      // Update visual selection
+      document.querySelectorAll(".pillar-card").forEach((card) => {
+        const id = card.dataset.pillarId;
+        if (selectedPillars.has(id)) {
+          card.classList.add("selected");
+        } else {
+          card.classList.remove("selected");
+        }
+      });
+
+      submitBtn.disabled = selectedPillars.size === 0;
+    }
+
+    function updateScoreChip() {
+      scoreChipEl.textContent = `Perfect portfolios: ${perfectScore} / ${answeredCount}`;
+    }
+
+    function setsEqual(a, b) {
+      if (a.size !== b.size) return false;
+      for (const val of a) {
+        if (!b.has(val)) return false;
+      }
+      return true;
+    }
+
+    function submitAnswer() {
+      if (selectedPillars.size === 0) return;
+      const scenario = scenarios[currentIndex];
+      const correctSet = new Set(scenario.recommended);
+      hasSubmittedCurrent = true;
+      answeredCount += 1;
+
+      const isPerfect = setsEqual(selectedPillars, correctSet);
+      if (isPerfect) {
+        perfectScore += 1;
+      }
+      updateScoreChip();
+
+      // Visual feedback
+      document.querySelectorAll(".pillar-card").forEach((card) => {
+        const id = card.dataset.pillarId;
+        let tag = card.querySelector(".pillar-tag");
+        if (!tag) {
+          tag = document.createElement("div");
+          tag.className = "pillar-tag";
+          card.appendChild(tag);
+        }
+
+        card.classList.remove("selected", "correct", "incorrect", "missed");
+        tag.classList.remove("correct-label", "incorrect-label", "missed-label");
+
+        const inCorrect = correctSet.has(id);
+        const isSelected = selectedPillars.has(id);
+
+        if (inCorrect && isSelected) {
+          card.classList.add("correct");
+          tag.textContent = "Good choice";
+          tag.classList.add("correct-label");
+        } else if (!inCorrect && isSelected) {
+          card.classList.add("incorrect");
+          tag.textContent = "Not needed here";
+          tag.classList.add("incorrect-label");
+        } else if (inCorrect && !isSelected) {
+          card.classList.add("missed");
+          tag.textContent = "Also recommended";
+          tag.classList.add("missed-label");
+        } else {
+          tag.textContent = "Not selected";
+        }
+      });
+
+      // Feedback text
+      feedbackBoxEl.style.display = "block";
+      feedbackTitleEl.innerHTML = isPerfect
+        ? '<span class="emoji">✅</span><span>Nice portfolio!</span>'
+        : '<span class="emoji">🔍</span><span>Here’s one suggested mix</span>';
+
+      feedbackTextEl.textContent = scenario.explanation;
+
+      const recNames = scenario.recommended
+        .map((id) => pillars.find((p) => p.id === id)?.name || id)
+        .join(", ");
+
+      feedbackPillarsEl.textContent = `Suggested pillars for this scenario: ${recNames}.`;
+
+      submitBtn.disabled = true;
+
+      if (currentIndex < scenarios.length - 1) {
+        nextBtn.textContent = "Next scenario";
+        nextBtn.classList.remove("hidden");
+      } else {
+        nextBtn.textContent = "See summary";
+        nextBtn.classList.remove("hidden");
+      }
+    }
+
+    function goToNext() {
+      if (currentIndex < scenarios.length - 1) {
+        currentIndex += 1;
+        loadScenario();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      gameScreen.classList.add("hidden");
+      summaryScreen.classList.remove("hidden");
+      const total = scenarios.length;
+      summaryScoreEl.textContent =
+        `You built a fully aligned pillar mix in ${perfectScore} out of ${total} scenarios.`;
+    }
+
+    // Event listeners
+    startBtn.addEventListener("click", initializeGame);
+    restartBtn.addEventListener("click", initializeGame);
+    playAgainBtn.addEventListener("click", initializeGame);
+    submitBtn.addEventListener("click", submitAnswer);
+    nextBtn.addEventListener("click", goToNext);
+  </script>
+</body>
+</html>
